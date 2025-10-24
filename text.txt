@@ -1,0 +1,352 @@
+EX 1: INTRODUCTION TO R TOOL FOR DATA ANALYTICS SCIENCE
+1 a) PROGRAM TO FIND WHETHER A NUMBER IS ODD/EVEN
+num <- as.integer(readline(prompt="Enter a no:"))
+if((num%%2)==0)
+{
+  cat("the number",num,"is even \n")
+}else{
+  cat("the number",num,"is odd \n")
+}
+OUTPUT:
+Enter a no:5
+the number 5 is odd
+
+1 b) PROGRAM TO PRINT THE MULTIPLICATION TABLE
+
+num <- as.integer(readline(prompt="Enter a no:"))
+range<-1:5
+for(i in range)
+{
+  res=num*i
+  cat(i,"*",num,"=",res,"\n")
+}  
+OUTPUT:
+Enter a no:5
+1 * 5 = 5 
+2 * 5 = 10 
+3 * 5 = 15 
+4 * 5 = 20 
+5 * 5 = 25 
+
+
+1 c) PROGRAM TO FIND FACTORIAL OF A  NUMBER
+num <- as.integer(readline(prompt="Enter a no:"))
+fact<-1
+for(i in 1: num)
+{
+  fact<-fact*i
+}
+cat("the factorial of ",num,"is",fact,"\n")
+OUTPUT:
+Enter a no:5
+the factorial of  5 is 120
+
+1 d) PROGRAM TO FIND IF A  NUMBER IS PRIME OR NOT
+num <- as.integer(readline(prompt="Enter a no:"))
+is_prime=TRUE
+if(num <=1)
+{
+  is_prime<-FALSE
+}else {
+  for(i in 2:(num-1))
+  {
+    if(num %% i==0)
+    {
+      is_prime<-FALSE
+      break
+    }
+  }
+}
+
+
+
+if(is_prime)
+{
+  cat("the number",num,"is prime \n")
+}else
+{
+  cat("the number",num,"is prime \n")
+}
+OUTPUT:
+Enter a no:5
+the number 5 is prime
+
+1 e) PROGRAM TO FIND IF A NUMBER IS ARMSTRONG NUMBER 
+num <- as.integer(readline(prompt="Enter a no:"))
+num_digits<-nchar(num)
+original_num<-num
+sum<-0
+temp<-num
+while(temp>0)
+{
+  digit<-temp%%10
+  sum<-sum+digit^num_digits
+  temp<-temp%/%10
+}
+if(sum==original_num)
+{
+  cat(original_num,"is armstrong number \n")
+}else{
+  cat(original_num,"is not armstrong number \n")
+}
+
+
+OUTPUT:
+Enter a no:153
+153 is armstrong number
+
+EX 2: BASIC STATISTICS AND VISUALIZATION IN R
+PROGRAM
+data<-mtcars
+summary(data)
+
+mean_mpg<-mean(data$mpg)
+median_mpg<-median(data$mpg)
+sd_mpg<-sd(data$mpg)
+var_mpg<-var(data$mpg)
+fivenum_mpg<-fivenum(data$mpg)
+
+cat("Mean MPG:",mean_mpg,"\n")
+cat("Median MPG:",median_mpg,"\n")
+cat("Standard Deviation MPG:",sd_mpg,"\n")
+cat("Variance MPG:",var_mpg,"\n")
+cat("Five-number summary MPG:",fivenum_mpg,"\n")
+
+hist(data$mpg,main="Histogram of Miles per Gallon",xlab="MPG",col="blue",border="black")
+boxplot(data$mpg,main="scatter plot of MPG vs Weight",xlab="Weight",ylab="MPG",pch=19)
+barplot(table(data$cyl),main="Barplot of cylinder counts",xlab="number of cylinders",ylab="Frequency",col="green")
+OUTPUT
+Mean MPG: 20.09062
+Median MPG: 19.2
+Standard Deviation MPG: 6.026948
+Variance MPG: 36.3241
+Five-number summary MPG: 10.4 15.35 19.2 22.8 33.9
+EX 3: K – MEANS CLUSTERING
+PROGRAM:
+data(iris)
+str(iris)
+install.packages("ClusterR")
+install.packages("cluster")
+library(ClusterR)
+library(cluster)
+iris_1<-iris[,-5]
+set.seed(240)
+kmeans.re<-kmeans(iris_1,centers=3,nstart=20)
+kmeans.re
+kmeans.re$cluster
+cm<-table(iris$Species,kmeans.re$cluster)
+cm
+plot(iris_1[c("Sepal.Length","Sepal.Width")],col=kmeans.re$cluster,main="K-means with 3 cluster")
+kmeans.re$centers
+kmeans.re$centers[,c("Sepal.Length","Sepal.Width")]
+points(kmeans.re$centers[,c("Sepal.Length","Sepal.Width")],col=1:3,pch=8,cex=3)
+y_kmeans<-kmeans.re$cluster
+clusplot(iris_1[,c("Sepal.Length","Sepal.Width")],y_kmeans,lines=0,shade=TRUE,color=TRUE,lables=2,plotchar=FALSE,span=TRUE,main=paste("Cluster iris"),xlab='Sepal.Length',ylab='Sepal.Width')
+
+OUTPUT:
+K-means clustering with 3 clusters of sizes 50, 62, 38
+
+Cluster means:
+  Sepal.Length Sepal.Width Petal.Length Petal.Width
+1     5.006000    3.428000     1.462000    0.246000
+2     5.901613    2.748387     4.393548    1.433871
+3     6.850000    3.073684     5.742105    2.071053
+                       1  2  3
+  setosa        50  0  0
+  versicolor   0 48  2
+  virginica      0 14 36
+
+EX 4 : ASSOCIATION RULES
+PROGRAM:
+install. packages ("pak")
+pak:: pak("arules")
+
+library(arules)
+
+transactions <- data.frame(
+  transaction = c("T1", "T1", "T2", "T2", "T3", "T3"),
+  item = c("bread", "milk", "cereal", "beer", "bread", "cheese")
+)
+
+tx <- as(split(transactions$item, transactions$transaction), "transactions")
+
+min_support <- 0.2
+min_confidence <- 0.6
+
+rules <- apriori(tx, parameter = list(supp = min_support, conf = min_confidence, minlen=2))
+inspect(rules)
+OUTPUT:
+  lhs         rhs      support   confidence coverage  lift count
+[1] {milk}   => {bread}  0.3333333 1          0.3333333 1.5  1    
+[2] {beer}   => {cereal} 0.3333333 1          0.3333333 3.0  1    
+[3] {cereal} => {beer}   0.3333333 1          0.3333333 3.0  1    
+[4] {cheese} => {bread}  0.3333333 1          0.3333333 1.5  1   
+
+
+
+
+EX 5 : LINEAR REGRESSION
+
+PROGRAM:
+library(stats)
+x <- c(1, 2, 3, 4, 5)
+y <- c(2, 4, 5, 4, 5)
+model <- lm(y ~ x)
+summary(model)
+new_x <- 6
+predicted_y <- predict(model, newdata = data.frame(x = new_x))
+cat("Predicted y for x =", new_x, ":", predicted_y)
+
+OUTPUT:
+
+Predicted y for x = 6 : 5.8
+
+
+EX 6 :LOGISTIC REGRESSION
+
+PROGRAM:
+library(dplyr)
+library(pROC)
+set.seed(123)
+data <- data.frame(
+ outcome = as.factor(sample(c(0, 1), size = 100, replace = TRUE)),
+ predictor1 = rnorm(100, mean = 50, sd = 10),
+ predictor2 = rnorm(100, mean = 0, sd = 1))
+head(data)
+model <- glm(outcome ~ predictor1 + predictor2, data = data, family = binomial)
+summary(model)
+predictions <- predict(model, type = "response")
+predicted_classes <- ifelse(predictions > 0.5, 1, 0)
+confusion_matrix <- table(Predicted = predicted_classes, Actual = data$outcome)
+print("Confusion Matrix:")
+print(confusion_matrix)
+accuracy <- sum(diag(confusion_matrix)) / sum(confusion_matrix)
+cat("Accuracy:", accuracy, "\n")
+roc_curve <- roc(data$outcome, predictions)
+plot(roc_curve, main = "ROC Curve")
+cat("AUC:", auc(roc_curve), "\n")
+odds_ratios <- exp(coef(model))
+cat("Odds Ratios:\n")
+print(odds_ratios)
+new_data <- data.frame(
+ predictor1 = c(45, 55),
+ predictor2 = c(0.8, 1.2))
+new_predictions <- predict(model, newdata = new_data, type = "response")
+cat("Predictions for new data:\n")
+print(new_predictions)
+
+OUTPUT:
+ 
+
+
+
+EX 7 :NAÏVE BAYES CLASSIFIER
+
+PROGRAM:
+install.packages("naivebayes")
+library(naivebayes)
+data(iris)
+set.seed(123) # For reproducibility
+train_indices <- sample(1:nrow(iris), 0.7 * nrow(iris))
+train_data <- iris[train_indices, ]
+test_data <- iris[-train_indices, ]
+model <- naive_bayes(Species ~ ., data = train_data)
+predictions <- predict(model, test_data)
+confusion_matrix <- table(test_data$Species, predictions)
+print(confusion_matrix)
+
+OUTPUT:
+ 
+
+
+
+
+
+
+
+
+
+EX 8 :DECISION TREE
+
+PROGRAM:
+install.packages("rpart")
+install.packages("rpart.plot")
+library(rpart)
+library(rpart.plot)
+data(iris)
+set.seed(123)
+train_indices <- sample(1:nrow(iris), 0.7 * nrow(iris))
+train_data <- iris[train_indices, ]
+test_data <- iris[-train_indices, ]
+model <- rpart(Species ~ ., data = train_data, method = "class")
+predictions <- predict(model, test_data, type = "class")
+confusion_matrix <- table(test_data$Species, predictions)
+print(confusion_matrix)
+rpart.plot(model)
+OUTPUT:
+
+ 
+
+
+
+EX 9 :SIMULATE PRINCIPAL COMPONENT ANALYSIS
+PROGRAM:
+install.packages("ggplot2")
+install.packages("factoextra")
+library(ggplot2)
+library(factoextra)
+data(iris)
+iris_data <- iris[, -5]
+iris_scaled <- scale(iris_data)
+pca_result <- prcomp(iris_scaled, center = TRUE, scale. = TRUE)
+fviz_eig(pca_result, addlabels = TRUE)
+fviz_pca_biplot(pca_result, geom.ind = "point", pointshape = 21,
+ pointsize = 2, fill.ind = iris$Species, col.ind = "black",
+ palette = "jco", addEllipses = TRUE, label = "var",
+ col.var = "black", repel = TRUE)
+fviz_pca_ind(pca_result, geom.ind = "point", pointshape = 21,
+ pointsize = 2, fill.ind = iris$Species, col.ind = "black", palette = "jco", addEllipses = TRUE, repel = TRUE)
+fviz_pca_var(pca_result, col.var = "contrib", gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"), repel = TRUE)
+OUTPUT:
+ 
+
+EX 10 :SIMULATE SINGULAR VALUE DECOMPOSITION
+
+PROGRAM:
+A <- matrix(c(1, 2, 3, 4, 5, 6), nrow = 2, ncol = 3)
+svd_result <- svd(A)
+U <- svd_result$u
+D <- svd_result$d
+V <- svd_result$v
+cat("Matrix A:\n")
+print(A)
+cat("\nMatrix U:\n")
+print(U)
+cat("\nSingular Values (D):\n")
+print(D)
+cat("\nMatrix V:\n")
+print(V)
+ 
+
+OUTPUT:
+Matrix A:
+     [,1] [,2] [,3]
+[1,]    1    3    5
+[2,]    2    4    6
+
+Matrix U:
+           [,1]       [,2]
+[1,] -0.6196295 -0.7848945
+[2,] -0.7848945  0.6196295
+> cat("\nSingular Values (D):\n")
+
+Singular Values (D):
+ [1] 9.5255181 0.5143006
+
+Matrix V:
+           [,1]       [,2]
+[1,] -0.2298477  0.8834610
+[2,] -0.5247448  0.2407825
+[3,] -0.8196419 -0.4018960
+
+
